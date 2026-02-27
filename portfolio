@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asad Ullah Hashmi | Cybersecurity Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#00ff41;
+  --b:#00d4ff;
+  --dark:#010409;
+  --card:rgba(13,17,23,0.85);
+  --border:rgba(0,255,65,0.18);
+  --txt:#e6edf3;
+  --dim:#8b949e;
+}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'JetBrains Mono',monospace;
+  background:var(--dark);
+  color:var(--txt);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+#cur{
+  width:10px;height:10px;
+  background:var(--g);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99999;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:difference;
+  transition:transform .1s;
+}
+#cur-ring{
+  width:34px;height:34px;
+  border:1.5px solid rgba(0,255,65,0.6);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:all .25s ease;
+}
+a:hover ~ #cur-ring, button:hover ~ #cur-ring{transform:translate(-50%,-50%) scale(1.5)}
+
+/* CANVAS BG */
+#bg-canvas{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  opacity:0.55;
+}
+
+/* GRID OVERLAY */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,255,65,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,65,.03) 1px,transparent 1px);
+  background-size:55px 55px;
+  pointer-events:none;z-index:1;
+}
+
+/* SCROLL BAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#010409}
+::-webkit-scrollbar-thumb{background:var(--g);border-radius:2px}
+
+/* SCROLL PROGRESS */
+#progress{
+  position:fixed;top:0;left:0;
+  height:2px;width:0%;
+  background:linear-gradient(90deg,var(--g),var(--b));
+  z-index:99997;
+  transition:width .1s;
+}
+
+.wrap{
+  position:relative;z-index:10;
+  max-width:1300px;
+  margin:0 auto;
+  padding:0 40px;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;width:100%;
+  padding:1.6rem 0;
+  background:rgba(1,4,9,0.75);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  z-index:9000;
+  transition:padding .3s,box-shadow .3s;
+}
+nav.shrunk{
+  padding:1rem 0;
+  box-shadow:0 8px 40px rgba(0,255,65,0.1);
+}
+.nav-row{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-family:'Orbitron',monospace;
+  font-size:1.6rem;font-weight:900;
+  background:linear-gradient(135deg,var(--g),var(--b));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:3px;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:'Space Mono',monospace;
+  font-size:.85rem;font-weight:700;
+  color:var(--dim);text-decoration:none;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color .3s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;
+  bottom:-4px;left:0;width:0;height:1px;
+  background:var(--g);transition:width .3s;
+}
+.nav-links a:hover{color:var(--g)}
+.nav-links a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:140px 0 80px;
+  position:relative;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:center;
+  width:100%;
+}
+.hero-left{position:relative;z-index:2}
+
+.badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(0,255,65,0.08);
+  border:1px solid rgba(0,255,65,0.3);
+  border-radius:30px;
+  padding:.5rem 1.2rem;
+  font-size:.8rem;
+  color:var(--g);
+  margin-bottom:1.8rem;
+  font-family:'Space Mono',monospace;
+}
+.badge::before{
+  content:'';width:7px;height:7px;
+  background:var(--g);border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.2}}
+
+.hero-name{
+  font-family:'Orbitron',monospace;
+  font-size:4rem;font-weight:900;
+  line-height:1.1;
+  color:var(--txt);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  margin-bottom:1rem;
+  position:relative;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--g),var(--b));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-title{
+  font-family:'Space Mono',monospace;
+  font-size:1rem;
+  color:var(--g);
+  margin-bottom:1.5rem;
+  letter-spacing:1px;
+}
+.hero-title::before{content:'> ';color:var(--b)}
+
+.hero-desc{
+  font-size:1rem;
+  color:var(--dim);
+  line-height:1.9;
+  max-width:560px;
+  margin-bottom:2.5rem;
+}
+
+.btn-group{display:flex;gap:1.2rem;flex-wrap:wrap}
+
+.btn{
+  font-family:'Space Mono',monospace;
+  font-size:.85rem;font-weight:700;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  padding:1rem 2.2rem;
+  border:1.5px solid var(--g);
+  color:var(--g);
+  background:transparent;
+  position:relative;
+  overflow:hidden;
+  transition:color .3s,transform .3s,box-shadow .3s;
+  cursor:none;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  top:0;left:-100%;
+  width:100%;height:100%;
+  background:var(--g);
+  transition:left .3s ease;
+  z-index:-1;
+}
+.btn:hover::before{left:0}
+.btn:hover{
+  color:var(--dark);
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(0,255,65,0.35);
+}
+.btn-solid{
+  background:var(--g);
+  color:var(--dark);
+}
+.btn-solid::before{background:var(--dark)}
+.btn-solid:hover{color:var(--g)}
+
+/* CODE WINDOW */
+.hero-right{position:relative}
+.code-window{
+  background:rgba(13,17,23,0.9);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6),
+             0 0 60px rgba(0,255,65,0.08);
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.window-bar{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.9rem 1.2rem;
+  background:rgba(0,0,0,0.3);
+  border-bottom:1px solid var(--border);
+}
+.dot{
+  width:12px;height:12px;border-radius:50%;
+}
+.dot-r{background:#ff5f57}
+.dot-y{background:#febc2e}
+.dot-g{background:#28c840}
+.window-title{
+  font-family:'Space Mono',monospace;
+  font-size:.75rem;color:var(--dim);
+  margin-left:.5rem;
+}
+.code-body{
+  padding:1.8rem 2rem;
+  font-size:.9rem;
+  line-height:1.9;
+}
+.ln{display:block}
+.c{color:#636e7b;font-style:italic}
+.k{color:#ff7b72}
+.f{color:var(--g)}
+.s{color:#ffa657}
+.p{color:var(--txt)}
+.n{color:var(--b)}
+.num{color:#79c0ff}
+
+/* STATS */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+  margin-top:5rem;
+}
+.stat{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  backdrop-filter:blur(20px);
+  transition:all .4s ease;
+  position:relative;
+  overflow:hidden;
+}
+.stat::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--g),var(--b));
+  transform:scaleX(0);
+  transition:transform .4s ease;
+}
+.stat:hover::before{transform:scaleX(1)}
+.stat:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 50px rgba(0,255,65,0.2);
+  border-color:rgba(0,255,65,0.4);
+}
+.stat-num{
+  font-family:'Orbitron',monospace;
+  font-size:2.2rem;font-weight:900;
+  color:var(--g);
+  display:block;margin-bottom:.4rem;
+}
+.stat-lbl{
+  font-size:.78rem;
+  color:var(--dim);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+/* SECTIONS */
+section{padding:110px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:5rem}
+.sec-tag{
+  font-family:'Space Mono',monospace;
+  font-size:.8rem;color:var(--g);
+  text-transform:uppercase;letter-spacing:2px;
+  margin-bottom:.8rem;display:block;
+}
+.sec-tag::before{content:'// '}
+.sec-title{
+  font-family:'Orbitron',monospace;
+  font-size:3rem;font-weight:900;
+  background:linear-gradient(135deg,var(--txt),var(--g));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:5rem;
+  align-items:center;
+}
+.about-text p{
+  color:var(--dim);
+  line-height:1.9;
+  margin-bottom:1.5rem;
+  font-size:1rem;
+}
+.about-text strong{color:var(--g)}
+.about-text p:last-child{margin-bottom:0}
+
+.terminal{
+  background:rgba(13,17,23,0.9);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(0,255,65,0.06);
+}
+.term-bar{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.2rem;
+  background:rgba(0,0,0,0.4);
+  border-bottom:1px solid var(--border);
+}
+.term-title{
+  font-family:'Space Mono',monospace;
+  font-size:.75rem;color:var(--dim);
+  margin-left:.4rem;
+}
+.term-body{
+  padding:1.5rem 1.8rem;
+  font-size:.88rem;
+  line-height:2;
+}
+.t-dim{color:var(--dim)}
+.t-g{color:var(--g)}
+.t-b{color:var(--b)}
+.t-o{color:#ffa657}
+.t-r{color:#ff7b72}
+.cursor-blink{
+  display:inline-block;
+  width:9px;height:16px;
+  background:var(--g);
+  vertical-align:middle;
+  animation:blink 1s infinite;
+}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2.5rem;
+  backdrop-filter:blur(20px);
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+  position:relative;
+  overflow:hidden;
+}
+.skill-card::after{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle,rgba(0,255,65,0.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .4s;
+}
+.skill-card:hover::after{opacity:1}
+.skill-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g),var(--b));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s ease;
+}
+.skill-card:hover::before{transform:scaleX(1)}
+.skill-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 30px 70px rgba(0,255,65,0.2);
+  border-color:rgba(0,255,65,0.4);
+}
+.sk-icon{
+  font-size:2.5rem;
+  margin-bottom:1.2rem;
+  display:block;
+  filter:drop-shadow(0 0 8px rgba(0,255,65,0.5));
+  transition:transform .3s;
+}
+.skill-card:hover .sk-icon{transform:scale(1.15) rotate(5deg)}
+.sk-title{
+  font-family:'Orbitron',monospace;
+  font-size:1.1rem;font-weight:700;
+  color:var(--g);margin-bottom:1.5rem;
+  letter-spacing:1px;
+}
+.sk-list{list-style:none}
+.sk-list li{
+  color:var(--dim);
+  padding:.45rem 0 .45rem 1.4rem;
+  position:relative;
+  font-size:.9rem;
+  transition:all .25s ease;
+  border-bottom:1px solid rgba(0,255,65,0.05);
+}
+.sk-list li:last-child{border-bottom:none}
+.sk-list li::before{
+  content:'▸';
+  position:absolute;left:0;
+  color:var(--g);
+  transition:transform .25s ease;
+}
+.sk-list li:hover{
+  color:var(--txt);
+  padding-left:1.9rem;
+}
+.sk-list li:hover::before{transform:translateX(4px)}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:2.5rem;
+}
+.proj-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  backdrop-filter:blur(20px);
+  transition:all .5s cubic-bezier(.175,.885,.32,1.275);
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.proj-card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,255,65,0.04),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.proj-card:hover::before{opacity:1}
+.proj-card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 40px 90px rgba(0,255,65,0.25);
+  border-color:rgba(0,255,65,0.45);
+}
+.proj-top{
+  padding:2.5rem;
+  background:linear-gradient(135deg,rgba(0,255,65,0.04),transparent);
+}
+.proj-num{
+  font-family:'Orbitron',monospace;
+  font-size:3.5rem;font-weight:900;
+  color:rgba(0,255,65,0.1);
+  line-height:1;
+  margin-bottom:1rem;
+}
+.proj-title{
+  font-family:'Orbitron',monospace;
+  font-size:1.3rem;font-weight:700;
+  color:var(--g);margin-bottom:1rem;
+}
+.proj-desc{
+  color:var(--dim);
+  line-height:1.8;
+  margin-bottom:1.5rem;
+  font-size:.92rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.tag{
+  padding:.35rem .9rem;
+  background:rgba(0,255,65,0.08);
+  border:1px solid rgba(0,255,65,0.25);
+  border-radius:20px;
+  font-size:.78rem;
+  color:var(--g);
+  font-family:'Space Mono',monospace;
+  transition:all .25s;
+}
+.tag:hover{background:var(--g);color:var(--dark)}
+.proj-foot{
+  padding:1.8rem 2.5rem;
+  margin-top:auto;
+  border-top:1px solid var(--border);
+}
+
+/* CONTACT */
+.contact-intro{
+  text-align:center;
+  color:var(--dim);
+  max-width:600px;
+  margin:0 auto 4rem;
+  line-height:1.8;
+  font-size:1rem;
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.8rem;
+}
+.soc-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2.5rem 1.5rem;
+  text-align:center;
+  text-decoration:none;
+  color:var(--txt);
+  backdrop-filter:blur(20px);
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+  position:relative;
+  overflow:hidden;
+}
+.soc-card::before{
+  content:'';
+  position:absolute;
+  bottom:-100%;left:0;
+  width:100%;height:100%;
+  background:linear-gradient(0deg,rgba(0,255,65,0.08),transparent);
+  transition:bottom .4s ease;
+}
+.soc-card:hover::before{bottom:0}
+.soc-card::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--g),var(--b));
+  transform:scaleX(0);
+  transition:transform .4s ease;
+}
+.soc-card:hover::after{transform:scaleX(1)}
+.soc-card:hover{
+  transform:translateY(-12px) scale(1.04);
+  box-shadow:0 25px 60px rgba(0,255,65,0.3);
+  border-color:rgba(0,255,65,0.5);
+}
+.soc-icon{
+  font-size:3rem;
+  display:block;
+  margin-bottom:1.2rem;
+  transition:all .4s ease;
+  position:relative;z-index:1;
+}
+.soc-card:hover .soc-icon{
+  transform:scale(1.2) rotate(8deg);
+  filter:drop-shadow(0 0 15px rgba(0,255,65,0.7));
+}
+.soc-title{
+  font-family:'Orbitron',monospace;
+  font-size:1rem;font-weight:700;
+  color:var(--g);margin-bottom:.5rem;
+  position:relative;z-index:1;
+}
+.soc-handle{
+  color:var(--dim);font-size:.82rem;
+  word-break:break-all;
+  line-height:1.5;
+  position:relative;z-index:1;
+}
+
+/* FOOTER */
+footer{
+  padding:3rem 0;
+  border-top:1px solid var(--border);
+  text-align:center;
+  background:rgba(1,4,9,0.8);
+  backdrop-filter:blur(20px);
+}
+.footer-txt{
+  font-family:'Space Mono',monospace;
+  font-size:.85rem;
+  color:var(--dim);
+}
+.footer-txt span{color:var(--g)}
+
+/* FADE IN */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.175,.885,.32,1.275);
+}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .hero-name{font-size:3rem}
+}
+@media(max-width:768px){
+  .wrap{padding:0 20px}
+  .hero-name{font-size:2.2rem}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .nav-links{gap:1.2rem}
+  .projects-grid{grid-template-columns:1fr}
+  body{cursor:default}
+  #cur,#cur-ring{display:none}
+  .sec-title{font-size:2rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="progress"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <div class="logo">AUH</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="badge">Available for opportunities</div>
+        <h1 class="hero-name">
+          Asad<br><span>Ullah</span><br>Hashmi
+        </h1>
+        <p class="hero-title">Cybersecurity Learner & Content Creator</p>
+        <p class="hero-desc">
+          Passionate about ethical hacking and penetration testing. Actively practicing on TryHackMe and HackTheBox, 
+          now diving into SOC operations — and sharing every step of the journey as <strong style="color:var(--g)">@mistah_hecker</strong>.
+        </p>
+        <div class="btn-group">
+          <a href="#contact" class="btn btn-solid">Get In Touch</a>
+          <a href="#projects" class="btn">My Work</a>
+        </div>
+      </div>
+
+      <div class="hero-right fade">
+        <div class="code-window">
+          <div class="window-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="window-title">asad_ullah.py</span>
+          </div>
+          <div class="code-body">
+            <span class="ln"><span class="c"># Cybersecurity learner & creator</span></span>
+            <span class="ln"></span>
+            <span class="ln"><span class="k">class</span> <span class="f">AsadUllahHashmi</span><span class="p">:</span></span>
+            <span class="ln">  <span class="k">def</span> <span class="f">__init__</span><span class="p">(self):</span></span>
+            <span class="ln">    self.<span class="n">name</span> = <span class="s">"Asad Ullah Hashmi"</span></span>
+            <span class="ln">    self.<span class="n">focus</span> = <span class="s">"Ethical Hacking"</span></span>
+            <span class="ln">    self.<span class="n">learning</span> = [</span>
+            <span class="ln">      <span class="s">"Penetration Testing"</span>,</span>
+            <span class="ln">      <span class="s">"SOC Operations"</span>,</span>
+            <span class="ln">      <span class="s">"CTF Challenges"</span></span>
+            <span class="ln">    ]</span>
+            <span class="ln">    self.<span class="n">platforms</span> = [</span>
+            <span class="ln">      <span class="s">"TryHackMe"</span>, <span class="s">"HackTheBox"</span></span>
+            <span class="ln">    ]</span>
+            <span class="ln">    self.<span class="n">content</span> = <span class="s">"@mistah_hecker"</span></span>
+            <span class="ln"></span>
+            <span class="ln">  <span class="k">def</span> <span class="f">status</span><span class="p">(self):</span></span>
+            <span class="ln">    <span class="k">return</span> <span class="s">"Always learning 🚀"</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row fade">
+      <div class="stat">
+        <span class="stat-num" data-count="1000">0+</span>
+        <span class="stat-lbl">TikTok Followers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Active</span>
+        <span class="stat-lbl">GitHub Writeups</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">SOC</span>
+        <span class="stat-lbl">In Training</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3+</span>
+        <span class="stat-lbl">Platforms</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <span class="sec-tag">Get to know me</span>
+      <h2 class="sec-title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text fade">
+        <p>
+          I'm a <strong>cybersecurity enthusiast</strong> who's genuinely passionate about ethical hacking and how systems can be broken — and secured. 
+          I completed 7 semesters of BSCS at Sir Syed University before taking a pause to focus on what I truly love.
+        </p>
+        <p>
+          I spend a lot of time on <strong>TryHackMe and HackTheBox</strong>, working through machines and challenges to build real, hands-on skills. 
+          I'm not a master — I'm a learner who practices consistently and documents everything along the way.
+        </p>
+        <p>
+          I'm also now starting to explore <strong>SOC operations</strong>, picking up skills in security monitoring and incident detection through online courses.
+        </p>
+        <p>
+          On the side, I run <strong>@mistah_hecker</strong> on YouTube, TikTok, and Instagram — creating cybersecurity shorts that explain concepts I've learned and sharing my journey with a growing community.
+        </p>
+      </div>
+      <div class="fade">
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span class="term-title">terminal — bash</span>
+          </div>
+          <div class="term-body">
+            <div><span class="t-g">asad@kali</span><span class="t-dim">:</span><span class="t-b">~</span><span class="t-dim">$</span> whoami</div>
+            <div class="t-dim">cybersecurity enthusiast & content creator</div>
+            <br>
+            <div><span class="t-g">asad@kali</span><span class="t-dim">:</span><span class="t-b">~</span><span class="t-dim">$</span> cat education.txt</div>
+            <div class="t-dim">BSCS @ Sir Syed University (7 sems)</div>
+            <div class="t-o">Status: Paused — leveling up IRL skills</div>
+            <br>
+            <div><span class="t-g">asad@kali</span><span class="t-dim">:</span><span class="t-b">~</span><span class="t-dim">$</span> ls skills/</div>
+            <div class="t-b">ethical-hacking&nbsp;&nbsp;pentest&nbsp;&nbsp;soc-learning</div>
+            <div class="t-b">tryhackme&nbsp;&nbsp;hackthebox&nbsp;&nbsp;content-creation</div>
+            <br>
+            <div><span class="t-g">asad@kali</span><span class="t-dim">:</span><span class="t-b">~</span><span class="t-dim">$</span> echo $STATUS</div>
+            <div class="t-g">always_learning ✓</div>
+            <br>
+            <div><span class="t-g">asad@kali</span><span class="t-dim">:</span><span class="t-b">~</span><span class="t-dim">$</span> <span class="cursor-blink"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <span class="sec-tag">What I work with</span>
+      <h2 class="sec-title">Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade">
+        <span class="sk-icon">🔒</span>
+        <h3 class="sk-title">Cybersecurity</h3>
+        <ul class="sk-list">
+          <li>Ethical Hacking</li>
+          <li>Penetration Testing</li>
+          <li>SOC Operations (Learning)</li>
+          <li>Vulnerability Assessment</li>
+          <li>Security Analysis</li>
+          <li>Incident Response</li>
+        </ul>
+      </div>
+      <div class="skill-card fade">
+        <span class="sk-icon">🛠️</span>
+        <h3 class="sk-title">Tools & Platforms</h3>
+        <ul class="sk-list">
+          <li>TryHackMe</li>
+          <li>HackTheBox</li>
+          <li>Kali Linux</li>
+          <li>Metasploit</li>
+          <li>Burp Suite</li>
+          <li>Wireshark</li>
+        </ul>
+      </div>
+      <div class="skill-card fade">
+        <span class="sk-icon">💻</span>
+        <h3 class="sk-title">Technical Skills</h3>
+        <ul class="sk-list">
+          <li>Python</li>
+          <li>Bash Scripting</li>
+          <li>SQL</li>
+          <li>Linux Administration</li>
+          <li>Network Protocols</li>
+        </ul>
+      </div>
+      <div class="skill-card fade">
+        <span class="sk-icon">🎬</span>
+        <h3 class="sk-title">Content Creation</h3>
+        <ul class="sk-list">
+          <li>Cybersecurity Shorts</li>
+          <li>YouTube Education</li>
+          <li>TikTok Content</li>
+          <li>CTF Writeups</li>
+          <li>Community Building</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <span class="sec-tag">What I've been building</span>
+      <h2 class="sec-title">Projects</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card fade">
+        <div class="proj-top">
+          <div class="proj-num">01</div>
+          <h3 class="proj-title">TryHackMe Writeups</h3>
+          <p class="proj-desc">
+            Walkthroughs of TryHackMe rooms I've worked through — documenting my approach, what I learned, 
+            and tips for anyone on a similar path.
+          </p>
+          <div class="tags">
+            <span class="tag">Pentesting</span>
+            <span class="tag">Documentation</span>
+            <span class="tag">Learning</span>
+          </div>
+        </div>
+        <div class="proj-foot">
+          <a href="https://github.com/mistah-hecker" class="btn" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-top">
+          <div class="proj-num">02</div>
+          <h3 class="proj-title">HackTheBox Writeups</h3>
+          <p class="proj-desc">
+            HTB machine solutions and challenge writeups. Still learning, but documenting every step — 
+            from enumeration to getting that root flag.
+          </p>
+          <div class="tags">
+            <span class="tag">CTF</span>
+            <span class="tag">Exploitation</span>
+            <span class="tag">Writeups</span>
+          </div>
+        </div>
+        <div class="proj-foot">
+          <a href="https://github.com/mistah-hecker" class="btn" target="_blank">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-top">
+          <div class="proj-num">03</div>
+          <h3 class="proj-title">@mistah_hecker</h3>
+          <p class="proj-desc">
+            Cybersecurity educational shorts on YouTube and TikTok — breaking down ethical hacking concepts, 
+            tools, and tips for beginners. 1000+ followers and growing.
+          </p>
+          <div class="tags">
+            <span class="tag">YouTube</span>
+            <span class="tag">TikTok</span>
+            <span class="tag">Education</span>
+          </div>
+        </div>
+        <div class="proj-foot">
+          <a href="#contact" class="btn">View Channels</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head fade">
+      <span class="sec-tag">Let's connect</span>
+      <h2 class="sec-title">Contact</h2>
+    </div>
+    <p class="contact-intro fade">
+      Whether you want to collaborate, talk cybersecurity, or just say hi — I'm always down to connect.
+    </p>
+    <div class="contact-grid">
+      <a href="https://www.linkedin.com/in/asad-ullah-hashmi-a21715365" class="soc-card fade" target="_blank">
+        <span class="soc-icon">💼</span>
+        <div class="soc-title">LinkedIn</div>
+        <div class="soc-handle">Asad Ullah Hashmi</div>
+      </a>
+      <a href="https://github.com/mistah-hecker" class="soc-card fade" target="_blank">
+        <span class="soc-icon">💻</span>
+        <div class="soc-title">GitHub</div>
+        <div class="soc-handle">@mistah-hecker</div>
+      </a>
+      <a href="https://www.tiktok.com/@mistah_hecker" class="soc-card fade" target="_blank">
+        <span class="soc-icon">📱</span>
+        <div class="soc-title">TikTok</div>
+        <div class="soc-handle">@mistah_hecker</div>
+      </a>
+      <a href="https://youtube.com/@mistah_hecker" class="soc-card fade" target="_blank">
+        <span class="soc-icon">🎥</span>
+        <div class="soc-title">YouTube</div>
+        <div class="soc-handle">@mistah_hecker</div>
+      </a>
+      <a href="https://www.instagram.com/mistah_hecker" class="soc-card fade" target="_blank">
+        <span class="soc-icon">📸</span>
+        <div class="soc-title">Instagram</div>
+        <div class="soc-handle">@mistah_hecker</div>
+      </a>
+      <a href="mailto:asadullah.freelance1@gmail.com" class="soc-card fade">
+        <span class="soc-icon">📧</span>
+        <div class="soc-title">Email</div>
+        <div class="soc-handle">asadullah.freelance1<br>@gmail.com</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-txt">© 2026 <span>Asad Ullah Hashmi</span> — Still learning. Always hacking.</p>
+  </div>
+</footer>
+
+<script>
+// --- CURSOR ---
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function moveCursor(){
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(moveCursor);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.transform='translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor='rgba(0,212,255,0.8)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.borderColor='rgba(0,255,65,0.6)';
+  });
+});
+
+// --- SCROLL PROGRESS ---
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progress').style.width=pct+'%';
+  document.getElementById('nav').classList.toggle('shrunk',window.scrollY>80);
+});
+
+// --- SMOOTH SCROLL ---
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+
+// --- FADE IN ON SCROLL ---
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.12,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+// --- COUNTER ---
+const counterObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.querySelectorAll('[data-count]').forEach(el=>{
+      const target=parseInt(el.dataset.count);
+      let n=0; const step=target/50;
+      const t=setInterval(()=>{
+        n+=step;
+        el.textContent=n>=target?(clearInterval(t),target+'+'):Math.floor(n)+'+';
+      },30);
+    });
+    counterObs.unobserve(e.target);
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stats-row').forEach(el=>counterObs.observe(el));
+
+// --- CANVAS BACKGROUND (Matrix + Code Rain) ---
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,cols,drops;
+
+const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*(){}[]<>/\\|?!=+-_';
+const fontSize=13;
+
+function initCanvas(){
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+  cols=Math.floor(W/fontSize);
+  drops=Array.from({length:cols},()=>Math.random()*-100);
+}
+initCanvas();
+window.addEventListener('resize',initCanvas);
+
+// Color palette — mix of green and cyan
+const rainColors=['#00ff41','#00ff41','#00ff41','#00d4ff','#00ff41','#39ff14'];
+
+function drawRain(){
+  ctx.fillStyle='rgba(1,4,9,0.06)';
+  ctx.fillRect(0,0,W,H);
+  ctx.font=fontSize+'px JetBrains Mono,monospace';
+
+  for(let i=0;i<cols;i++){
+    const ch=chars[Math.floor(Math.random()*chars.length)];
+    // leading character is bright
+    ctx.fillStyle='#aaffcc';
+    ctx.fillText(ch,i*fontSize,drops[i]*fontSize);
+
+    // previous chars fade with color
+    ctx.fillStyle=rainColors[Math.floor(Math.random()*rainColors.length)];
+    ctx.globalAlpha=0.35;
+    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*fontSize,(drops[i]-1)*fontSize);
+    ctx.globalAlpha=1;
+
+    if(drops[i]*fontSize>H && Math.random()>0.975) drops[i]=0;
+    drops[i]+=0.5;
+  }
+}
+setInterval(drawRain,40);
+</script>
+</body>
+</html>
